@@ -96,6 +96,10 @@ LICENSE                     MIT license
 THIRD_PARTY_NOTICES.md      third-party component licenses
 ```
 
+## AI assistance
+
+This project was developed with the help of AI coding assistants (used for code, documentation and release preparation). The repository owner reviews the changes and is responsible for all published content.
+
 ## License
 
 The project code and assets are released under the **MIT License** — see [LICENSE](LICENSE).
