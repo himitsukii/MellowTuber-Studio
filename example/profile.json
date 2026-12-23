@@ -1,0 +1,33 @@
+{
+  "id": "example",
+  "name": "example",
+  "data": {
+    "image_list": [
+      {"key": "img1", "name": "silence", "file": "silence.png", "status": "idle"},
+      {"key": "img2", "name": "talk1", "file": "talk1.png", "status": "talk1"},
+      {"key": "img3", "name": "talk2", "file": "talk2.png", "status": "talk2"},
+      {"key": "img4", "name": "talk3", "file": "talk3.png", "status": "talk3"},
+      {"key": "img5", "name": "blink", "file": "blink.png", "status": "blink"}
+    ],
+    "thresholds": {
+      "img2": 0.1,
+      "img3": 0.2,
+      "img4": 0.3
+    },
+    "gain": 100,
+    "shake": {
+      "img1": {"amplitude": 8, "speed": 2},
+      "img2": {"amplitude": 8, "speed": 2},
+      "img3": {"amplitude": 8, "speed": 2},
+      "img4": {"amplitude": 20, "speed": 80},
+      "img5": {"amplitude": 8, "speed": 2}
+    },
+    "blink_min": 3,
+    "blink_max": 7,
+    "blink_duration": 160,
+    "blink_during_voice": true,
+    "background": "transparent",
+    "background_color": "#151922",
+    "background_image": null
+  }
+}

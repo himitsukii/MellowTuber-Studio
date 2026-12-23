@@ -1,0 +1,47 @@
+# --- Build artifacts (never commit) ---
+/build/
+/dist/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# PyInstaller
+*.manifest
+*.pkg
+
+# Inno Setup output: the installer is attached to GitHub Releases, not committed
+/installer/*.exe
+/installer/*.bin
+/installer/*.iss.tmp
+
+# --- User data / local runtime files (must never land in the repo) ---
+/settings.json
+/settings.json.tmp
+/images/
+/MellowTuberStudioData/
+%APPDATA%/
+
+# --- IDE / OS / tooling ---
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# --- Secrets / local config ---
+.env
+.env.*
+*.pem
+*.key
+*.token
+/gh.token
+/github_token.txt
