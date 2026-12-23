@@ -1,30 +1,30 @@
-# Сторонние компоненты / Third-party notices
+# Third-party notices
 
-Проект MellowTuber Studio распространяется по лицензии MIT (см. [LICENSE](LICENSE)).
-Следующие компоненты распространяются на условиях их собственных лицензий.
+MellowTuber Studio is released under the MIT License (see [LICENSE](LICENSE)).
+The following components are distributed under their own licenses.
 
-## Quicksand (шрифт интерфейса)
+## Quicksand (UI font)
 
-Папка `Quicksand/` (включая `Quicksand/static/*.ttf`) — шрифт **Quicksand**,
-лицензия **SIL Open Font License, Version 1.1**.
-Полный текст лицензии: [Quicksand/OFL.txt](Quicksand/OFL.txt).
+The `Quicksand/` folder (including `Quicksand/static/*.ttf`) contains the
+**Quicksand** font, licensed under the **SIL Open Font License, Version 1.1**.
+Full license text: [Quicksand/OFL.txt](Quicksand/OFL.txt).
 
 ## PySide6 / Qt for Python
 
-Используется как GUI-фреймворк; в сборке поставляются библиотеки Qt.
-Лицензируется под LGPL v3 / GPL v3 (см. лицензии в пакете PySide6 и
-https://www.qt.io/licensing/).
+Used as the GUI framework; Qt libraries are bundled with the build.
+Licensed under LGPL v3 / GPL v3 (see the licenses shipped with the PySide6
+package and https://www.qt.io/licensing/).
 
 ## numpy
 
-Лицензия BSD 3-Clause (см. лицензию в пакете numpy).
+BSD 3-Clause License (see the license shipped with the numpy package).
 
 ## sounddevice
 
-Лицензия MIT (см. лицензию в пакете sounddevice); использует PortAudio,
-лицензия MIT (см. https://portaudio.com/license/).
+MIT License (see the license shipped with the sounddevice package); it uses
+PortAudio, MIT License (see https://portaudio.com/license/).
 
-## Стартовый персонаж `example`
+## Starter character `example`
 
-Изображения в `example/` являются частью проекта и покрываются лицензией MIT,
-если не указано иное.
+The images in `example/` are part of this project and are covered by the MIT
+License unless stated otherwise.

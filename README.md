@@ -1,54 +1,54 @@
 # MellowTuber Studio
 
-Настольное приложение для Windows (Python 3.14 + PySide6), которое превращает изображения персонажа в «тубера»: аватар реагирует на голос из микрофона, меняет картинки по статусам (тишина / разговор / моргание), трясётся и работает поверх других окон с прозрачным или цветным фоном.
+A Windows desktop app (Python 3.14 + PySide6) that turns character artwork into a reactive "tuber" avatar: it listens to your microphone, switches character images based on status (silence / talking / blinking), shakes on voice peaks, and stays on top of other windows with a transparent or solid/image background.
 
-> Подробная документация по сборке, установщику и хранению данных — в [README_RU.md](README_RU.md).
+> Detailed build, installer and data-storage documentation is available in Russian in [README_RU.md](README_RU.md).
 
-## Возможности
+## Features
 
-- **Статусы и пороги**: `idle` (тишина), `talk1`…`talkN` (разговор), `blink` (моргание). Пороги задаются только у `talk` и независимо друг от друга; выбирается наибольший достигнутый порог; удержание `talk` 0.12 с; при тишине, отсутствии микрофона или ошибке — плавный возврат к тишине.
-- **Конфликты статусов**: предупреждение и разрешение конфликтов между статусами.
-- **Анимация**: моргание оверлеем (включая моргание во время речи), тряска с настраиваемой амплитудой (px) и скоростью (%).
-- **Фон окна**: прозрачный, зелёный, чёрный, произвольный цвет или изображение.
-- **Персонажи и профили**: несколько профилей, пустые слоты картинок, переименование, удаление; при замене картинки другого формата старый файл удаляется.
-- **Стартовый персонаж `example`**: устанавливается автоматически при самом первом запуске как обычный редактируемый профиль.
-- **Приветственная плашка** при первом запуске (EN/RU), показывается один раз.
-- **Языки**: EN / RU, весь текст интерфейса переводится на лету, микрофон при смене языка/настроек/профиля не перезапускается.
-- **Удобство**: плавная анимация панели настроек, плавный скролл колесом, зум аватара **Ctrl + колесико мыши**, отсутствие горизонтального скроллбара.
-- **Форматы изображений**: PNG, JPG/JPEG, JFIF, BMP, WEBP, TIF/TIFF (для персонажа лучше PNG с прозрачностью).
-- **Сохранение данных**: только в `%APPDATA%\MellowTuber Studio` (атомарная запись `settings.json` через `.json.tmp` → replace). В папку установки и проекta пользовательские данные не пишутся.
+- **Statuses & thresholds**: `idle` (silence), `talk1`…`talkN` (talking), `blink` (blink). Thresholds apply only to `talk` and are independent; the highest reached threshold wins; `talk` is held for 0.12 s; on silence, a missing microphone or an error the avatar smoothly returns to idle.
+- **Status conflicts**: warnings and resolution when two statuses overlap.
+- **Animation**: overlay blinking (including blinking while talking) and shaking with configurable amplitude (px) and speed (%).
+- **Window background**: transparent, green, black, custom color or an image.
+- **Characters & profiles**: multiple profiles, empty image slots, renaming and deleting; when a replacement image has a different format the old file is removed.
+- **Starter character `example`**: installed automatically on the very first launch as a regular editable profile.
+- **Welcome panel** on first launch (EN/RU), shown only once.
+- **Languages**: EN / RU, all UI text is translated live, and the microphone is not restarted when switching language, settings or profile.
+- **Usability**: smooth settings-panel animation, smooth wheel scrolling, avatar zoom with **Ctrl + mouse wheel**, no horizontal scrollbar.
+- **Image formats**: PNG, JPG/JPEG, JFIF, BMP, WEBP, TIF/TIFF (PNG with transparency is recommended for characters).
+- **Data storage**: only in `%APPDATA%\MellowTuber Studio` (`settings.json` is written atomically via `.json.tmp` → replace). No user data is ever written to the install folder or the source tree.
 
-## Скачать и установить
+## Download & install
 
-Готовые сборки публикуются в разделе **[Releases](../../releases/latest)**:
+Ready-to-use builds are published under **[Releases](../../releases/latest)**:
 
-- **`MellowTuberStudio-Setup-0.6.0.exe`** — установщик для Windows x64 (Inno Setup). Позволяет выбрать папку установки (Program Files с правами администратора или `%LOCALAPPDATA%\Programs` без администратора), создаёт ярлыки в «Пуск» и на рабочем столе, корректно удаляется через «Установка и удаление программ».
-- **`MellowTuberStudio-0.6.0-portable-win64.zip`** *(если приложен к релизу)* — портативная onedir-сборка: распакуйте архив и запустите `MellowTuberStudio.exe`.
+- **`MellowTuberStudio-Setup-0.6.0.exe`** — Windows x64 installer (Inno Setup). Lets you choose the install folder (`Program Files` with admin rights or `%LOCALAPPDATA%\Programs` without admin), creates Start Menu and desktop shortcuts, registers in "Apps & features" and uninstalls cleanly.
+- **`MellowTuberStudio-0.6.0-portable-win64.zip`** — portable onedir build: unzip and run `MellowTuberStudio\MellowTuberStudio.exe`.
 
-При удалении программы пользовательские настройки и картинки в `%APPDATA%\MellowTuber Studio` **сохраняются**. Чтобы удалить их полностью, удалите эту папку вручную.
+Uninstalling the app **keeps** your settings and images in `%APPDATA%\MellowTuber Studio`. To remove them completely, delete that folder manually.
 
-> Установщик и сборка не подписаны сертификатом кода, поэтому Windows SmartScreen может показать предупреждение «Неизвестный издатель» — выберите «Подробнее» → «Выполнить в любом случае».
+> The installer and build are not code-signed, so Windows SmartScreen may warn about an unknown publisher — choose "More info" → "Run anyway".
 
-## Где хранятся настройки и картинки
+## Where settings and images are stored
 
 ```text
 %APPDATA%\MellowTuber Studio\
-├─ settings.json      настройки, профили, флаги (onboarding_shown и др.)
+├─ settings.json      settings, profiles, flags (onboarding_shown, etc.)
 └─ images\
-   ├─ example\        стартовый персонаж (создаётся при первом запуске)
-   ├─ p1\             картинки профиля p1
+   ├─ example\        starter character (created on first launch)
+   ├─ p1\             images of profile p1
    └─ …
 ```
 
-- Папка создаётся автоматически при первом запуске.
-- При первом запуске без `settings.json` шаблон `example` из ресурсов копируется в `images\example` как обычный профиль; существующие настройки никогда не перезаписываются.
-- Одноразовая миграция: если рядом с приложением осталась старая портативная папка `MellowTuberStudioData` с `settings.json`, её содержимое копируется в `%APPDATA%\MellowTuber Studio` (исходник не удаляется).
-- Для тестов и отладки путь можно переопределить переменной окружения `MELLOWTUBER_DATA_DIR` (без миграции).
-- Перенос на другой компьютер: скопируйте папку `%APPDATA%\MellowTuber Studio` целиком.
+- The folder is created automatically on first launch.
+- On first launch without `settings.json`, the bundled `example` template is copied to `images\example` as a regular profile; existing settings are never overwritten.
+- One-time migration: if an old portable `MellowTuberStudioData` folder with `settings.json` is found next to the app, its contents are copied to `%APPDATA%\MellowTuber Studio` (the source folder is kept).
+- For tests and debugging the path can be overridden with the `MELLOWTUBER_DATA_DIR` environment variable (no migration is performed).
+- Moving to another PC: copy the whole `%APPDATA%\MellowTuber Studio` folder.
 
-## Запуск из исходников
+## Run from source
 
-Требуется Windows 10/11 x64 и Python 3.14 (подойдёт и 3.12+).
+Windows 10/11 x64 and Python 3.14 (3.12+ should also work) are required.
 
 ```bat
 python -m venv .venv
@@ -58,45 +58,46 @@ pip install -r requirements.txt
 python main.py
 ```
 
-## Тесты
+## Tests
 
 ```bat
 python -m py_compile main.py
 python test_statuses_offscreen.py
 ```
 
-Оффскрин-тесты (`QT_QPA_PLATFORM=offscreen`) используют временный `APPDATA` и `MELLOWTUBER_DATA_DIR`; после прогона в папке проекта пользовательские данные не остаются. Ожидаемый результат: `441 passed, 0 failed`.
+The offscreen tests (`QT_QPA_PLATFORM=offscreen`) use a temporary `APPDATA` and `MELLOWTUBER_DATA_DIR`; no user data is left in the project folder after a run. Expected result: `441 passed, 0 failed`.
 
-## Сборка
+## Build
 
 ```bat
-:: onedir-сборка → dist\MellowTuberStudio\
+:: onedir build → dist\MellowTuberStudio\
 python -m PyInstaller --noconfirm --clean MellowTuberStudio.spec
 
-:: установщик → installer\MellowTuberStudio-Setup-0.6.0.exe (нужен Inno Setup 6)
+:: installer → installer\MellowTuberStudio-Setup-0.6.0.exe (requires Inno Setup 6)
 "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" installer.iss
 ```
 
-Артефакты сборки (`build\`, `dist\`, `installer\*.exe`) в репозиторий не коммитятся — они прикладываются к GitHub Releases. Подробности — в [README_RU.md](README_RU.md).
+Build artifacts (`build\`, `dist\`, `installer\*.exe`) are not committed — they are attached to GitHub Releases. See [README_RU.md](README_RU.md) for details.
 
-## Структура репозитория
+## Repository layout
 
 ```text
-main.py                     приложение (однофайловое)
-test_statuses_offscreen.py  оффскрин-тесты (441 проверка)
-MellowTuberStudio.spec      спецификация PyInstaller (onedir)
-installer.iss               скрипт установщика Inno Setup
-requirements.txt            pip-зависимости приложения
-icon.ico                    иконка приложения
-Quicksand/                  шрифт Quicksand (SIL OFL 1.1, см. Quicksand/OFL.txt)
-example/                    шаблон стартового персонажа (profile.json + PNG)
-README.md / README_RU.md    описание проекта и подробная документация
-LICENSE                     лицензия MIT
-THIRD_PARTY_NOTICES.md      лицензии сторонних компонентов
+main.py                     application (single file)
+test_statuses_offscreen.py  offscreen tests (441 checks)
+MellowTuberStudio.spec      PyInstaller spec (onedir)
+installer.iss               Inno Setup installer script
+requirements.txt            pip dependencies
+icon.ico                    application icon
+Quicksand/                  Quicksand font (SIL OFL 1.1, see Quicksand/OFL.txt)
+example/                    starter character template (profile.json + PNG)
+README.md                   this file (English)
+README_RU.md                detailed documentation (Russian)
+LICENSE                     MIT license
+THIRD_PARTY_NOTICES.md      third-party component licenses
 ```
 
-## Лицензия
+## License
 
-Код и ресурсы проекта распространяются по лицензии **MIT** — см. [LICENSE](LICENSE).
+The project code and assets are released under the **MIT License** — see [LICENSE](LICENSE).
 
-Шрифт **Quicksand** в папке `Quicksand/` распространяется по лицензии **SIL Open Font License 1.1** — см. [Quicksand/OFL.txt](Quicksand/OFL.txt). Сторонние библиотеки (PySide6/Qt, numpy, sounddevice) распространяются на условиях их собственных лицензий — см. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The **Quicksand** font in `Quicksand/` is licensed under the **SIL Open Font License 1.1** — see [Quicksand/OFL.txt](Quicksand/OFL.txt). Third-party libraries (PySide6/Qt, numpy, sounddevice) are distributed under their own licenses — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
