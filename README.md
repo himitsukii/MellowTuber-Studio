@@ -92,10 +92,11 @@ Quicksand/                  шрифт Quicksand (SIL OFL 1.1, см. Quicksand/O
 example/                    шаблон стартового персонажа (profile.json + PNG)
 README.md / README_RU.md    описание проекта и подробная документация
 LICENSE                     лицензия MIT
+THIRD_PARTY_NOTICES.md      лицензии сторонних компонентов
 ```
 
 ## Лицензия
 
 Код и ресурсы проекта распространяются по лицензии **MIT** — см. [LICENSE](LICENSE).
 
-Шрифт **Quicksand** в папке `Quicksand/` распространяется по лицензии **SIL Open Font License 1.1** — см. [Quicksand/OFL.txt](Quicksand/OFL.txt). Сторонние библиотеки (PySide6/Qt, numpy, sounddevice) распространяются на условиях их собственных лицензий.
+Шрифт **Quicksand** в папке `Quicksand/` распространяется по лицензии **SIL Open Font License 1.1** — см. [Quicksand/OFL.txt](Quicksand/OFL.txt). Сторонние библиотеки (PySide6/Qt, numpy, sounddevice) распространяются на условиях их собственных лицензий — см. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

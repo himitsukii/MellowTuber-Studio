@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-
-Third-party components:
-
-* Quicksand font (Quicksand/ folder, including Quicksand/OFL.txt) is licensed
-  under the SIL Open Font License, Version 1.1. See Quicksand/OFL.txt.
-* PySide6 (Qt for Python) is licensed under the LGPL v3 / GPL v3 (see the
-  respective package licenses when distributing the bundled application).
-* numpy is licensed under the BSD 3-Clause License.
-* sounddevice is licensed under the MIT License.
-* The starter character artwork in example/ is part of this project and is
-  covered by the MIT License above unless stated otherwise.
